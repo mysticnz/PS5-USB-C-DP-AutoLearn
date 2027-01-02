@@ -54,6 +54,17 @@ make PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk
 If no candidate matches, your adapter's PD vendor is not in the probe list;
 open an issue with the log and adapter model.
 
+## Known limitation: RayNeo Air 4 Pro direct plug
+
+The RayNeo Air 4 Pro does not work plugged directly into the PS5 front
+USB-C port. Checked on a Mac with `ioreg`, the glasses report USB-PD
+SOP identity vendor 0, product 0, so there is no vendor ID for the PS5
+controller allowlist to match, and auto-learn can never learn them.
+
+Workaround: put a USB-C hub or adapter the payload can learn between
+the PS5 and the glasses, or use RayNeo's HDMI-to-glasses adapter fed
+from a learned USB-C to HDMI adapter.
+
 ## Credits
 
 - Original payload: coldreactor64 / Los Santos Online
